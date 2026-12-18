@@ -27,6 +27,7 @@
   .hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; }
   /* the stage keeps the photo's aspect ratio while covering the screen, so the window glows stay on the windows */
   .stage {
+    transform: translate3d(calc(var(--mx, 0) * -12px), calc(var(--py, 0px) + var(--my, 0) * -8px), 0); will-change: transform;
     --ar: 1392 / 752;
     position: absolute; left: 50%; top: 50%; translate: -50% -50%;
     width: max(100vw, 100svh * 1392 / 752); aspect-ratio: var(--ar);
@@ -51,9 +52,11 @@
            opacity: clamp(0, calc(var(--t) * 1.6 - .6), 1); }
   .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
                  background: linear-gradient(to top, #000a 0%, #0003 30%, #0000 55%), linear-gradient(#0005, #0000 18%); }
-  .hero-text { position: absolute; z-index: 2; left: 6vw; bottom: 9vh; }
-  .hero h1 { font-size: clamp(4.2rem, 10.5vw, 11rem); font-weight: 700; line-height: .86; letter-spacing: -.035em; text-shadow: 0 2px 3px #0009, 0 8px 28px #000b; animation: up 1.6s .3s ease-out both; }
-  .hero p { margin: 1.1rem 0 0; font: 500 clamp(.7rem, 1vw, .9rem)/1 var(--sans); letter-spacing: .4em; text-transform: uppercase; opacity: .88; animation: up 1.6s .6s ease-out both; }
+  /* title sits over the sky, clear of the cabin and the path; it lifts, shrinks and fades as you scroll */
+  .hero-text { position: absolute; z-index: 2; left: 6vw; top: 14vh; transform-origin: 0 0; will-change: transform, opacity;
+               transform: translate3d(calc(var(--mx, 0) * 14px), calc(var(--ty, 0px) + var(--my, 0) * 10px), 0) scale(var(--ts, 1)); opacity: var(--to, 1); }
+  .hero h1 { font-size: clamp(3rem, 6vw, 6.6rem); font-weight: 700; line-height: .9; letter-spacing: -.03em; text-shadow: 0 2px 3px #0008, 0 6px 22px #000a; animation: up 1.6s .3s ease-out both; }
+  .hero p { margin: 1.1rem 0 0; font: 500 clamp(.7rem, 1vw, .9rem)/1 var(--sans); letter-spacing: .4em; text-transform: uppercase; opacity: .92; text-shadow: 0 1px 2px #000a, 0 2px 14px #0009; animation: up 1.6s .6s ease-out both; }
   nav { position: absolute; z-index: 3; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 22px 6vw; }
   nav .mark { font: 400 1.15rem/1 var(--serif); color: var(--ink); text-decoration: none; letter-spacing: .04em; }
   nav ul { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; }
@@ -86,6 +89,13 @@
   .views button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
   .views img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
   .views button:hover img { transform: scale(1.05); }
+  .tile { position: relative; display: grid; }
+  .tile .sheet { height: 100%; }
+  .tile .mode { position: absolute; z-index: 2; top: 14px; right: 14px; display: flex; padding: 3px; border-radius: 99px; background: #000a; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .tile .mode button { all: unset; cursor: pointer; padding: 6px 12px; border-radius: 99px; font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  .tile .mode button[aria-pressed=true] { background: var(--ink); color: #1c2316; }
+  .tile .sheet span { color: #2a2a2a; text-shadow: none; }
+  .tile.dark .sheet span { color: var(--ink); text-shadow: 0 2px 16px #000a; }
   .views span { position: absolute; left: 18px; bottom: 16px; font: 400 1.4rem/1 var(--serif); text-shadow: 0 2px 16px #000a; }
   dialog { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 92vh; }
   dialog::backdrop { background: #000d; backdrop-filter: blur(6px); }
@@ -104,8 +114,8 @@
   }
   @media (max-width: 720px) {
     nav ul { gap: 1.1rem; } nav a { font-size: .68rem; letter-spacing: .14em; }
-    .hero-text { bottom: auto; top: 70px; }
-    .hero h1 { font-size: 3.6rem; }
+    .hero-text { top: 70px; }
+    .hero h1 { font-size: 3rem; }
     .dial { left: 6vw; right: 6vw; width: auto; bottom: 24px; }
     .views { grid-template-columns: 1fr; }
     .cue { display: none; }
@@ -150,9 +160,14 @@
       <button class="reveal" data-full="img/summer-2000.jpg" aria-label="Open the front view">
         <img src="img/summer-1392.jpg" alt="The front porch, lawn and planted beds in summer" loading="lazy"><span>The front</span>
       </button>
-      <button class="reveal" data-full="img/gable-ink-2400.jpg" aria-label="Open the side view">
-        <img src="img/gable-ink-1600.jpg" alt="White ink drawing of the side of the cabin with its tall glass gable and deck" loading="lazy"><span>The gable side</span>
-      </button>
+      <div class="tile reveal" id="sketch">
+        <div class="mode" role="group" aria-label="Drawing style">
+          <button type="button" data-mode="light" aria-pressed="true">Light</button><button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+        </div>
+        <button class="sheet" data-full="img/gable-pencil-2400.jpg" aria-label="Open the side drawing">
+          <img src="img/gable-pencil-1600.jpg" alt="Pencil drawing of the side of the cabin with its tall glass gable and deck, on a drafting sheet" loading="lazy"><span>The gable side</span>
+        </button>
+      </div>
     </div>
     <dialog id="lightbox"><img alt=""><form method="dialog"><button aria-label="Close">&times;</button></form></dialog>
   </section>
@@ -170,6 +185,38 @@
     clock.textContent = `${(h - 1) % 12 + 1}:${mm} ${h >= 12 ? 'pm' : 'am'}`;
   };
   time.addEventListener('input', e => setTime(+e.target.value));
+
+  // sketch: light pencil sheet or dark white-ink version
+  const sk = document.getElementById('sketch'), skBtn = sk.querySelector('.sheet'), skImg = skBtn.querySelector('img');
+  const art = { light: ['img/gable-pencil-1600.jpg', 'img/gable-pencil-2400.jpg', 'Pencil drawing'], dark: ['img/gable-ink-1600.jpg', 'img/gable-ink-2400.jpg', 'White ink drawing'] };
+  sk.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+    const m = b.dataset.mode, [src, full, label] = art[m];
+    skImg.src = src; skBtn.dataset.full = full; skImg.alt = label + ' of the side of the cabin with its tall glass gable and deck';
+    sk.classList.toggle('dark', m === 'dark');
+    sk.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  }));
+
+  // depth: photo drifts slowly, title lifts away faster as you scroll; both lean with the pointer
+  const hero = document.querySelector('.hero');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let tick = false;
+  const depth = () => {
+    tick = false;
+    const h = hero.offsetHeight, y = Math.min(scrollY, h), p = y / h;
+    root.style.setProperty('--py', (y * .35) + 'px');
+    root.style.setProperty('--ty', (-y * .55) + 'px');
+    root.style.setProperty('--ts', 1 - p * .4);
+    root.style.setProperty('--to', Math.max(0, 1 - p * 1.6));
+  };
+  if (!still) {
+    addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(depth); } }, { passive: true });
+    hero.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      root.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3));
+      root.style.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(3));
+    });
+    depth();
+  }
 
   // lightbox
   const box = document.getElementById('lightbox'), boxImg = box.querySelector('img');

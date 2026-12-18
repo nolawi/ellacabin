@@ -2,11 +2,12 @@
 
 Site for https://ellacabin.logcabinscout.com/
 
-One static page, `index.html`, with no build step and no outside libraries. It has a full-screen photo with a time-of-day slider (the windows light up at dusk) and a two-photo gallery with a lightbox.
+One static page, `index.html`, with no build step and no outside libraries. It has a full-screen photo with a time-of-day slider (the windows light up at dusk) and scroll/pointer parallax on the title and photo, then a gallery with a lightbox where the drawing of the gable side switches between light and dark.
 
 Photos in `img/`:
 - `summer-1392.jpg`, `summer-2000.jpg`: front view, AI-edited to summer with finished landscaping (hero and gallery)
-- `gable-ink-1600.jpg`, `gable-ink-2400.jpg`: the gable side as a white-ink drawing (gallery), made from `wide-2400.jpg`
+- `gable-pencil-*.jpg`: the gable side as a pencil drawing on a white drafting sheet (gallery, Light)
+- `gable-ink-*.jpg`: the same as a white-ink drawing on dark (gallery, Dark); both are made from `wide-2400.jpg`
 - `gable-sketch-*.jpg`: earlier pencil version, not used
 - `wide-1600.jpg`, `wide-2400.jpg`: the gable side photo, landscaped
 - `original-front.jpg`: the front photo as taken, kept as the source for edits
