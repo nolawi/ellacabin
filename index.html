@@ -5,41 +5,236 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ella Cabin</title>
 <meta name="description" content="Ella Cabin, a log home in the woods.">
-<meta name="theme-color" content="#1d2618">
+<meta name="theme-color" content="#14190f">
+<meta property="og:title" content="Ella Cabin">
+<meta property="og:description" content="A log home in the woods.">
+<meta property="og:image" content="https://ellacabin.logcabinscout.com/img/front-1600.jpg">
 <style>
-  html, body { margin: 0; height: 100%; background: #1d2618; overflow: hidden; }
-  picture img {
-    position: fixed; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; object-position: 50% 60%;
-    animation: drift 40s ease-out both;
+  :root {
+    --ink: #f4efe6; --muted: #cfc6b6; --bg: #14190f; --panel: #1c2316; --gold: #e3b871;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --t: 0; /* 0 = midday, 1 = dusk; set by the slider */
   }
-  /* darken the bottom so the name reads */
-  body::after {
-    content: ""; position: fixed; inset: 0; pointer-events: none;
-    background: linear-gradient(to top, #0008 0%, #0002 25%, #0000 45%);
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; letter-spacing: .01em; }
+  .eyebrow { font: 600 .72rem/1 var(--sans); letter-spacing: .38em; text-transform: uppercase; color: var(--gold); }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; }
+  /* the stage keeps the photo's aspect ratio while covering the screen, so the window glows stay on the windows */
+  .stage {
+    --ar: 2268 / 1276;
+    position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+    width: max(100vw, 100svh * 2268 / 1276); aspect-ratio: var(--ar);
+    animation: settle 18s ease-out both;
   }
-  h1 {
-    position: fixed; z-index: 1; left: 6vw; bottom: 7vh; margin: 0;
-    color: #fff; font: 400 clamp(3rem, 7vw, 8rem)/.9 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    letter-spacing: .01em; text-shadow: 0 2px 30px #0005;
-    animation: up 2s .4s ease-out both;
+  .stage img { width: 100%; height: 100%; object-fit: cover; }
+  .night { position: absolute; inset: 0; pointer-events: none; }
+  .night.dark { background: linear-gradient(#0b1430, #1a1d3a 45%, #120f1c); mix-blend-mode: multiply; opacity: calc(var(--t) * .82); }
+  .night.warm { background: linear-gradient(transparent 30%, #ff8a3d55 70%, transparent); mix-blend-mode: soft-light; opacity: calc((1 - var(--t)) * var(--t) * 2.4); }
+  /* lit windows: warm panes plus a soft halo, fading in toward dusk */
+  /* lit windows: warm panes (split around the porch posts) plus a soft halo, fading in toward dusk */
+  .win { position: absolute; pointer-events: none; mix-blend-mode: screen;
+         background: radial-gradient(120% 90% at 50% 65%, #ffd9a0, #ff9d47 65%, #c96a26);
+         box-shadow: 0 0 1.6vw .3vw #ff9f4a66;
+         opacity: clamp(0, calc(var(--t) * 1.7 - .55), .8); }
+  .w1 { left: 45.6%; top: 48.6%; width: 3.5%; height: 7.1%; }
+  .w2 { left: 55.6%; top: 49.8%; width: 1.7%; height: 6.3%; }
+  .w3 { left: 72.3%; top: 50.2%; width: 2.55%; height: 9%; }
+  .w4 { left: 75.9%; top: 50.2%; width: 3%; height: 9%; }
+  .porch { position: absolute; left: 14%; right: 26%; top: 66%; height: 10%; pointer-events: none;
+           background: radial-gradient(50% 60% at 60% 40%, #ffc07a66, transparent 70%); mix-blend-mode: screen;
+           opacity: clamp(0, calc(var(--t) * 1.6 - .6), 1); }
+  .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+                 background: linear-gradient(to top, #000a 0%, #0003 30%, #0000 55%), linear-gradient(#0005, #0000 18%); }
+  .hero-text { position: absolute; z-index: 2; left: 6vw; bottom: 9vh; }
+  .hero h1 { font-size: clamp(3.4rem, 8vw, 8.5rem); line-height: .9; text-shadow: 0 2px 30px #0006; animation: up 1.6s .3s ease-out both; }
+  .hero p { margin: 1.1rem 0 0; font: 500 clamp(.7rem, 1vw, .9rem)/1 var(--sans); letter-spacing: .4em; text-transform: uppercase; opacity: .88; animation: up 1.6s .6s ease-out both; }
+  nav { position: absolute; z-index: 3; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 22px 6vw; }
+  nav .mark { font: 400 1.15rem/1 var(--serif); color: var(--ink); text-decoration: none; letter-spacing: .04em; }
+  nav ul { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; }
+  nav a { color: var(--ink); text-decoration: none; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; opacity: .85; }
+  nav a:hover { opacity: 1; }
+
+  .dial { position: absolute; z-index: 3; right: 6vw; bottom: 9vh; width: min(300px, 70vw); animation: up 1.6s .9s ease-out both;
+          background: #0b0d0a66; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid #ffffff22; border-radius: 14px; padding: 14px 16px 12px; }
+  .dial label { display: flex; justify-content: space-between; font-size: .68rem; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .dial output { color: var(--ink); }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 4px; outline: none; cursor: pointer;
+                      background: linear-gradient(90deg, #8fc1ff, #e3b871 55%, #2b2f6b); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); border: 3px solid var(--gold); box-shadow: 0 0 12px #ffd08a99; }
+  input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--ink); border: 3px solid var(--gold); }
+  input[type=range]:focus-visible::-webkit-slider-thumb { outline: 2px solid #fff; outline-offset: 2px; }
+
+  .cue { position: absolute; z-index: 3; left: 50%; bottom: 22px; translate: -50% 0; width: 1px; height: 46px; background: linear-gradient(#fff0, #fffb); animation: cue 2.4s ease-in-out infinite; }
+
+  /* ---------- sections ---------- */
+  section { padding: clamp(80px, 12vw, 160px) 6vw; }
+  .head { display: grid; gap: 1rem; margin-bottom: clamp(32px, 5vw, 56px); max-width: 640px; }
+  .head h2 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); line-height: 1.05; }
+  .head p { margin: 0; color: var(--muted); }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s ease, transform 1s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* before / after */
+  .compare { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; user-select: none; touch-action: pan-y; --x: 50%; cursor: ew-resize; box-shadow: 0 30px 80px #0008; }
+  .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .compare .after { clip-path: inset(0 0 0 var(--x)); }
+  .compare .bar { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; translate: -1px 0; background: #fff; box-shadow: 0 0 12px #0008; }
+  .compare .knob { position: absolute; top: 50%; left: var(--x); translate: -50% -50%; width: 52px; height: 52px; border-radius: 50%;
+                   background: #ffffffe6; color: #1c2316; display: grid; place-items: center; font: 600 1rem/1 var(--sans); box-shadow: 0 6px 24px #0007; }
+  .compare .tag { position: absolute; top: 16px; padding: 6px 12px; border-radius: 99px; background: #0009; font-size: .68rem; letter-spacing: .25em; text-transform: uppercase; }
+  .compare .tag.l { left: 16px; } .compare .tag.r { right: 16px; }
+  .compare input { position: absolute; inset: auto 0 0; opacity: 0; width: 100%; height: 100%; }
+
+  /* views */
+  .views { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(12px, 2vw, 24px); }
+  .views button { all: unset; cursor: zoom-in; position: relative; overflow: hidden; border-radius: 6px; display: block; }
+  .views button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+  .views img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .views button:hover img { transform: scale(1.05); }
+  .views span { position: absolute; left: 18px; bottom: 16px; font: 400 1.4rem/1 var(--serif); text-shadow: 0 2px 16px #000a; }
+  dialog { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 92vh; }
+  dialog::backdrop { background: #000d; backdrop-filter: blur(6px); }
+  dialog img { max-width: 96vw; max-height: 92vh; border-radius: 4px; }
+  dialog form { position: absolute; top: 10px; right: 10px; }
+  dialog button { all: unset; cursor: pointer; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #000a; color: #fff; font-size: 1.4rem; }
+
+  /* details */
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #ffffff1f; }
+  .facts div { padding: 28px 0 0; }
+  .facts b { display: block; font: 400 clamp(1.6rem, 2.6vw, 2.2rem)/1.1 var(--serif); color: var(--ink); margin-bottom: .4rem; }
+  .facts span { color: var(--muted); font-size: .9rem; }
+  .details { background: var(--panel); }
+
+  footer { padding: 48px 6vw; display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: .85rem; border-top: 1px solid #ffffff14; }
+  footer .mark { font: 400 1.4rem/1 var(--serif); color: var(--ink); }
+
+  @media (max-aspect-ratio: 4/5) {
+    .stage { --ar: 1200 / 2133; width: max(100vw, 100svh * 1200 / 2133); }
+    .w1 { top: 52.6%; height: 2.2%; } .w2 { top: 52.95%; height: 2%; } .w3, .w4 { top: 53.1%; height: 2.85%; }
+    .porch { left: 14%; right: 26%; top: 56.5%; height: 4%; }
   }
-  h1 small {
-    display: block; margin-top: .9em; font: 500 clamp(.7rem, 1vw, .95rem)/1 system-ui, sans-serif;
-    letter-spacing: .4em; text-transform: uppercase; opacity: .85;
+  @media (max-width: 720px) {
+    nav ul { gap: 1.1rem; } nav a { font-size: .68rem; letter-spacing: .14em; }
+    .hero-text { bottom: auto; top: 14vh; }
+    .dial { left: 6vw; right: 6vw; width: auto; bottom: 10vh; }
+    .views, .facts { grid-template-columns: 1fr 1fr; }
+    .views { grid-template-columns: 1fr; }
+    .facts { row-gap: 8px; }
+    .cue { display: none; }
   }
-  @media (min-aspect-ratio: 4/5) { h1 { left: auto; right: 5vw; bottom: 5vh; text-align: right; } h1 small { letter-spacing: .4em; margin-right: -.4em; } }
-  @keyframes drift { from { transform: scale(1.08); } to { transform: scale(1); } }
+  @keyframes settle { from { scale: 1.08; } to { scale: 1; } }
   @keyframes up { from { opacity: 0; transform: translateY(20px); } }
-  @media (prefers-reduced-motion: reduce) { picture img, h1 { animation: none; } }
+  @keyframes cue { 0%, 100% { opacity: .2; transform: scaleY(.6); transform-origin: top; } 50% { opacity: 1; transform: scaleY(1); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<picture>
-  <source media="(max-aspect-ratio: 4/5)" srcset="img/tall-1000.jpg">
-  <img src="img/wide-1600.jpg" srcset="img/wide-1600.jpg 1600w, img/wide-2400.jpg 2400w" sizes="100vw"
-       alt="Ella Cabin, a log home with a tall glass gable and a wraparound porch, on a green lawn at the edge of the woods">
-</picture>
-<h1>Ella Cabin<small>A log home in the woods</small></h1>
+
+<header class="hero">
+  <div class="stage">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="img/front-tall-1200.jpg">
+      <img src="img/front-1600.jpg" srcset="img/front-1600.jpg 1600w, img/front-2268.jpg 2268w" sizes="max(100vw, 178svh)"
+           alt="Ella Cabin from the drive: a log cabin with a dark metal roof and a wide front porch, a green lawn and planted beds">
+    </picture>
+    <div class="night dark"></div><div class="night warm"></div>
+    <div class="win w1"></div><div class="win w2"></div><div class="win w3"></div><div class="win w4"></div><div class="porch"></div>
+  </div>
+  <nav>
+    <a class="mark" href="#">Ella Cabin</a>
+    <ul><li><a href="#grounds">Grounds</a></li><li><a href="#views">Views</a></li><li><a href="#details">Details</a></li></ul>
+  </nav>
+  <div class="hero-text">
+    <h1>Ella Cabin</h1>
+    <p>A log home in the woods</p>
+  </div>
+  <div class="dial">
+    <label for="time">Time of day <output id="clock">12:00 pm</output></label>
+    <input id="time" type="range" min="0" max="100" value="0" aria-label="Time of day, from midday to dusk">
+  </div>
+  <div class="cue" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section id="grounds">
+    <div class="head reveal">
+      <span class="eyebrow">The grounds</span>
+      <h2>Finished, inside and out.</h2>
+      <p>Drag across the photo to see the land before and after.</p>
+    </div>
+    <div class="compare reveal" id="compare">
+      <img src="img/before-1600.jpg" alt="Before: the cabin with dry grass and building materials around it" loading="lazy">
+      <img class="after" src="img/front-1600.jpg" alt="After: the cabin with a green lawn and planted beds" loading="lazy">
+      <span class="tag l">Before</span><span class="tag r">After</span>
+      <div class="bar"></div><div class="knob" aria-hidden="true">&#x2194;</div>
+      <input type="range" min="0" max="100" value="50" aria-label="Before and after">
+    </div>
+  </section>
+
+  <section id="views">
+    <div class="head reveal">
+      <span class="eyebrow">Views</span>
+      <h2>Porch to the front, glass to the trees.</h2>
+    </div>
+    <div class="views">
+      <button class="reveal" data-full="img/front-2268.jpg" aria-label="Open the front view">
+        <img src="img/front-1600.jpg" alt="The front porch and lawn" loading="lazy"><span>The front</span>
+      </button>
+      <button class="reveal" data-full="img/wide-2400.jpg" aria-label="Open the side view">
+        <img src="img/wide-1600.jpg" alt="The side of the cabin with its tall glass gable and deck" loading="lazy"><span>The gable side</span>
+      </button>
+    </div>
+    <dialog id="lightbox"><img alt=""><form method="dialog"><button aria-label="Close">&times;</button></form></dialog>
+  </section>
+
+  <section id="details" class="details">
+    <div class="head reveal">
+      <span class="eyebrow">Details</span>
+      <h2>Log walls, a metal roof, and room to sit outside.</h2>
+    </div>
+    <div class="facts reveal">
+      <div><b>Log</b><span>Log exterior</span></div>
+      <div><b>Metal</b><span>Standing-seam roof</span></div>
+      <div><b>Porch</b><span>Wraparound deck</span></div>
+      <div><b>Glass</b><span>Tall gable windows</span></div>
+    </div>
+  </section>
+</main>
+
+<footer><span class="mark">Ella Cabin</span><span>A log home in the woods</span></footer>
+
+<script>
+  // time of day: 0 = noon, 1 = dusk
+  const time = document.getElementById('time'), clock = document.getElementById('clock'), root = document.documentElement;
+  const setTime = v => {
+    const t = v / 100; root.style.setProperty('--t', t);
+    const m = Math.round(12 * 60 + t * 7.5 * 60), h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0');
+    clock.textContent = `${(h - 1) % 12 + 1}:${mm} ${h >= 12 ? 'pm' : 'am'}`;
+  };
+  time.addEventListener('input', e => setTime(+e.target.value));
+
+  // before / after
+  const cmp = document.getElementById('compare'), cin = cmp.querySelector('input');
+  const setX = p => cmp.style.setProperty('--x', Math.max(0, Math.min(100, p)) + '%');
+  cin.addEventListener('input', e => setX(+e.target.value));
+  cmp.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) { const r = cmp.getBoundingClientRect(); setX((e.clientX - r.left) / r.width * 100); } });
+
+  // lightbox
+  const box = document.getElementById('lightbox'), boxImg = box.querySelector('img');
+  document.querySelectorAll('[data-full]').forEach(b => b.addEventListener('click', () => {
+    boxImg.src = b.dataset.full; boxImg.alt = b.querySelector('img').alt; box.showModal();
+  }));
+  box.addEventListener('click', e => { if (e.target === box) box.close(); });
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
 </body>
 </html>
