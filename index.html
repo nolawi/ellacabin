@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#14190f">
 <meta property="og:title" content="Ella Cabin">
 <meta property="og:description" content="A log home in the woods.">
-<meta property="og:image" content="https://ellacabin.logcabinscout.com/img/front-1600.jpg">
+<meta property="og:image" content="https://ellacabin.logcabinscout.com/img/summer-1392.jpg">
 <style>
   :root {
     --ink: #f4efe6; --muted: #cfc6b6; --bg: #14190f; --panel: #1c2316; --gold: #e3b871;
@@ -27,9 +27,9 @@
   .hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; }
   /* the stage keeps the photo's aspect ratio while covering the screen, so the window glows stay on the windows */
   .stage {
-    --ar: 2268 / 1276;
+    --ar: 1392 / 752;
     position: absolute; left: 50%; top: 50%; translate: -50% -50%;
-    width: max(100vw, 100svh * 2268 / 1276); aspect-ratio: var(--ar);
+    width: max(100vw, 100svh * 1392 / 752); aspect-ratio: var(--ar);
     animation: settle 18s ease-out both;
   }
   .stage img { width: 100%; height: 100%; object-fit: cover; }
@@ -42,11 +42,11 @@
          background: radial-gradient(120% 90% at 50% 65%, #ffd9a0, #ff9d47 65%, #c96a26);
          box-shadow: 0 0 1.6vw .3vw #ff9f4a66;
          opacity: clamp(0, calc(var(--t) * 1.7 - .55), .8); }
-  .w1 { left: 45.6%; top: 48.6%; width: 3.5%; height: 7.1%; }
-  .w2 { left: 55.6%; top: 49.8%; width: 1.7%; height: 6.3%; }
-  .w3 { left: 72.3%; top: 50.2%; width: 2.55%; height: 9%; }
-  .w4 { left: 75.9%; top: 50.2%; width: 3%; height: 9%; }
-  .porch { position: absolute; left: 14%; right: 26%; top: 66%; height: 10%; pointer-events: none;
+  .w1 { left: 43.1%; top: 62.5%; width: 2.4%; height: 5.3%; }
+  .w2 { left: 49.4%; top: 62.7%; width: 1.6%; height: 4.6%; }
+  .w3 { left: 60.3%; top: 62.8%; width: 1.6%; height: 6.3%; }
+  .w4 { left: 62.5%; top: 62.8%; width: 2.9%; height: 6.3%; }
+  .porch { position: absolute; left: 31%; right: 30%; top: 70%; height: 7%; pointer-events: none;
            background: radial-gradient(50% 60% at 60% 40%, #ffc07a66, transparent 70%); mix-blend-mode: screen;
            opacity: clamp(0, calc(var(--t) * 1.6 - .6), 1); }
   .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -80,17 +80,6 @@
   .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s ease, transform 1s ease; }
   .reveal.in { opacity: 1; transform: none; }
 
-  /* before / after */
-  .compare { position: relative; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; user-select: none; touch-action: pan-y; --x: 50%; cursor: ew-resize; box-shadow: 0 30px 80px #0008; }
-  .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .compare .after { clip-path: inset(0 0 0 var(--x)); }
-  .compare .bar { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; translate: -1px 0; background: #fff; box-shadow: 0 0 12px #0008; }
-  .compare .knob { position: absolute; top: 50%; left: var(--x); translate: -50% -50%; width: 52px; height: 52px; border-radius: 50%;
-                   background: #ffffffe6; color: #1c2316; display: grid; place-items: center; font: 600 1rem/1 var(--sans); box-shadow: 0 6px 24px #0007; }
-  .compare .tag { position: absolute; top: 16px; padding: 6px 12px; border-radius: 99px; background: #0009; font-size: .68rem; letter-spacing: .25em; text-transform: uppercase; }
-  .compare .tag.l { left: 16px; } .compare .tag.r { right: 16px; }
-  .compare input { position: absolute; inset: auto 0 0; opacity: 0; width: 100%; height: 100%; }
-
   /* views */
   .views { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(12px, 2vw, 24px); }
   .views button { all: unset; cursor: zoom-in; position: relative; overflow: hidden; border-radius: 6px; display: block; }
@@ -104,28 +93,21 @@
   dialog form { position: absolute; top: 10px; right: 10px; }
   dialog button { all: unset; cursor: pointer; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #000a; color: #fff; font-size: 1.4rem; }
 
-  /* details */
-  .facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #ffffff1f; }
-  .facts div { padding: 28px 0 0; }
-  .facts b { display: block; font: 400 clamp(1.6rem, 2.6vw, 2.2rem)/1.1 var(--serif); color: var(--ink); margin-bottom: .4rem; }
-  .facts span { color: var(--muted); font-size: .9rem; }
-  .details { background: var(--panel); }
-
   footer { padding: 48px 6vw; display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: .85rem; border-top: 1px solid #ffffff14; }
   footer .mark { font: 400 1.4rem/1 var(--serif); color: var(--ink); }
 
-  @media (max-aspect-ratio: 4/5) {
-    .stage { --ar: 1200 / 2133; width: max(100vw, 100svh * 1200 / 2133); }
-    .w1 { top: 52.6%; height: 2.2%; } .w2 { top: 52.95%; height: 2%; } .w3, .w4 { top: 53.1%; height: 2.85%; }
-    .porch { left: 14%; right: 26%; top: 56.5%; height: 4%; }
+  /* phones: show the photo wider instead of cropping hard into the house */
+  @media (max-aspect-ratio: 1/1) {
+    .hero { height: auto; min-height: 0; padding: 150px 0 120px; background: linear-gradient(#1b3a6b, var(--bg)); }
+    .stage { position: relative; left: 0; top: 0; translate: -30% 0; width: 170vw; animation: none; }
+    .hero::after { background: linear-gradient(#1b3a6b 0, #1b3a6b00 150px), linear-gradient(to top, var(--bg) 0, #14190f00 160px); }
   }
   @media (max-width: 720px) {
     nav ul { gap: 1.1rem; } nav a { font-size: .68rem; letter-spacing: .14em; }
-    .hero-text { bottom: auto; top: 14vh; }
-    .dial { left: 6vw; right: 6vw; width: auto; bottom: 10vh; }
-    .views, .facts { grid-template-columns: 1fr 1fr; }
+    .hero-text { bottom: auto; top: 70px; }
+    .hero h1 { font-size: 3rem; }
+    .dial { left: 6vw; right: 6vw; width: auto; bottom: 24px; }
     .views { grid-template-columns: 1fr; }
-    .facts { row-gap: 8px; }
     .cue { display: none; }
   }
   @keyframes settle { from { scale: 1.08; } to { scale: 1; } }
@@ -138,17 +120,14 @@
 
 <header class="hero">
   <div class="stage">
-    <picture>
-      <source media="(max-aspect-ratio: 4/5)" srcset="img/front-tall-1200.jpg">
-      <img src="img/front-1600.jpg" srcset="img/front-1600.jpg 1600w, img/front-2268.jpg 2268w" sizes="max(100vw, 178svh)"
-           alt="Ella Cabin from the drive: a log cabin with a dark metal roof and a wide front porch, a green lawn and planted beds">
-    </picture>
+    <img src="img/summer-1392.jpg" srcset="img/summer-1392.jpg 1392w, img/summer-2000.jpg 2000w" sizes="max(100vw, 185svh)"
+         alt="Ella Cabin in summer: a log cabin with a dark metal roof and a front porch, a green lawn, planted beds and a gravel path, with woods behind">
     <div class="night dark"></div><div class="night warm"></div>
     <div class="win w1"></div><div class="win w2"></div><div class="win w3"></div><div class="win w4"></div><div class="porch"></div>
   </div>
   <nav>
     <a class="mark" href="#">Ella Cabin</a>
-    <ul><li><a href="#grounds">Grounds</a></li><li><a href="#views">Views</a></li><li><a href="#details">Details</a></li></ul>
+    <ul><li><a href="#views">Views</a></li></ul>
   </nav>
   <div class="hero-text">
     <h1>Ella Cabin</h1>
@@ -162,29 +141,14 @@
 </header>
 
 <main>
-  <section id="grounds">
-    <div class="head reveal">
-      <span class="eyebrow">The grounds</span>
-      <h2>Finished, inside and out.</h2>
-      <p>Drag across the photo to see the land before and after.</p>
-    </div>
-    <div class="compare reveal" id="compare">
-      <img src="img/before-1600.jpg" alt="Before: the cabin with dry grass and building materials around it" loading="lazy">
-      <img class="after" src="img/front-1600.jpg" alt="After: the cabin with a green lawn and planted beds" loading="lazy">
-      <span class="tag l">Before</span><span class="tag r">After</span>
-      <div class="bar"></div><div class="knob" aria-hidden="true">&#x2194;</div>
-      <input type="range" min="0" max="100" value="50" aria-label="Before and after">
-    </div>
-  </section>
-
   <section id="views">
     <div class="head reveal">
       <span class="eyebrow">Views</span>
       <h2>Porch to the front, glass to the trees.</h2>
     </div>
     <div class="views">
-      <button class="reveal" data-full="img/front-2268.jpg" aria-label="Open the front view">
-        <img src="img/front-1600.jpg" alt="The front porch and lawn" loading="lazy"><span>The front</span>
+      <button class="reveal" data-full="img/summer-2000.jpg" aria-label="Open the front view">
+        <img src="img/summer-1392.jpg" alt="The front porch, lawn and planted beds in summer" loading="lazy"><span>The front</span>
       </button>
       <button class="reveal" data-full="img/wide-2400.jpg" aria-label="Open the side view">
         <img src="img/wide-1600.jpg" alt="The side of the cabin with its tall glass gable and deck" loading="lazy"><span>The gable side</span>
@@ -193,18 +157,6 @@
     <dialog id="lightbox"><img alt=""><form method="dialog"><button aria-label="Close">&times;</button></form></dialog>
   </section>
 
-  <section id="details" class="details">
-    <div class="head reveal">
-      <span class="eyebrow">Details</span>
-      <h2>Log walls, a metal roof, and room to sit outside.</h2>
-    </div>
-    <div class="facts reveal">
-      <div><b>Log</b><span>Log exterior</span></div>
-      <div><b>Metal</b><span>Standing-seam roof</span></div>
-      <div><b>Porch</b><span>Wraparound deck</span></div>
-      <div><b>Glass</b><span>Tall gable windows</span></div>
-    </div>
-  </section>
 </main>
 
 <footer><span class="mark">Ella Cabin</span><span>A log home in the woods</span></footer>
@@ -218,12 +170,6 @@
     clock.textContent = `${(h - 1) % 12 + 1}:${mm} ${h >= 12 ? 'pm' : 'am'}`;
   };
   time.addEventListener('input', e => setTime(+e.target.value));
-
-  // before / after
-  const cmp = document.getElementById('compare'), cin = cmp.querySelector('input');
-  const setX = p => cmp.style.setProperty('--x', Math.max(0, Math.min(100, p)) + '%');
-  cin.addEventListener('input', e => setX(+e.target.value));
-  cmp.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) { const r = cmp.getBoundingClientRect(); setX((e.clientX - r.left) / r.width * 100); } });
 
   // lightbox
   const box = document.getElementById('lightbox'), boxImg = box.querySelector('img');
