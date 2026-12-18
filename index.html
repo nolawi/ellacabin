@@ -84,10 +84,10 @@
   .reveal.in { opacity: 1; transform: none; }
 
   /* views */
-  .views { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(12px, 2vw, 24px); }
+  .views { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 24px); }
   .views button { all: unset; cursor: zoom-in; position: relative; overflow: hidden; border-radius: 6px; display: block; }
   .views button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-  .views img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .views img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
   .views button:hover img { transform: scale(1.05); }
   .tile { position: relative; display: grid; }
   .tile .sheet { height: 100%; }
