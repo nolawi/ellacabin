@@ -6,7 +6,8 @@ One static page, `index.html`, with no build step and no outside libraries. It h
 
 Photos in `img/`:
 - `summer-1392.jpg`, `summer-2000.jpg`: front view, AI-edited to summer with finished landscaping (hero and gallery)
-- `wide-1600.jpg`, `wide-2400.jpg`: the gable side, landscaped (gallery)
+- `gable-sketch-1600.jpg`, `gable-sketch-2400.jpg`: the gable side as a pencil sketch (gallery), made from `wide-2400.jpg`
+- `wide-1600.jpg`, `wide-2400.jpg`: the gable side photo, landscaped
 - `original-front.jpg`: the front photo as taken, kept as the source for edits
 - `front-*.jpg`, `before-1600.jpg`, `tall-1000.jpg`: earlier versions, no longer used on the page
 
