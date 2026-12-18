@@ -52,7 +52,7 @@
   .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
                  background: linear-gradient(to top, #000a 0%, #0003 30%, #0000 55%), linear-gradient(#0005, #0000 18%); }
   .hero-text { position: absolute; z-index: 2; left: 6vw; bottom: 9vh; }
-  .hero h1 { font-size: clamp(3.4rem, 8vw, 8.5rem); line-height: .9; text-shadow: 0 2px 30px #0006; animation: up 1.6s .3s ease-out both; }
+  .hero h1 { font-size: clamp(4.2rem, 10.5vw, 11rem); font-weight: 700; line-height: .86; letter-spacing: -.035em; text-shadow: 0 2px 3px #0009, 0 8px 28px #000b; animation: up 1.6s .3s ease-out both; }
   .hero p { margin: 1.1rem 0 0; font: 500 clamp(.7rem, 1vw, .9rem)/1 var(--sans); letter-spacing: .4em; text-transform: uppercase; opacity: .88; animation: up 1.6s .6s ease-out both; }
   nav { position: absolute; z-index: 3; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 22px 6vw; }
   nav .mark { font: 400 1.15rem/1 var(--serif); color: var(--ink); text-decoration: none; letter-spacing: .04em; }
@@ -105,7 +105,7 @@
   @media (max-width: 720px) {
     nav ul { gap: 1.1rem; } nav a { font-size: .68rem; letter-spacing: .14em; }
     .hero-text { bottom: auto; top: 70px; }
-    .hero h1 { font-size: 3rem; }
+    .hero h1 { font-size: 3.6rem; }
     .dial { left: 6vw; right: 6vw; width: auto; bottom: 24px; }
     .views { grid-template-columns: 1fr; }
     .cue { display: none; }
@@ -150,8 +150,8 @@
       <button class="reveal" data-full="img/summer-2000.jpg" aria-label="Open the front view">
         <img src="img/summer-1392.jpg" alt="The front porch, lawn and planted beds in summer" loading="lazy"><span>The front</span>
       </button>
-      <button class="reveal" data-full="img/gable-sketch-2400.jpg" aria-label="Open the side view">
-        <img src="img/gable-sketch-1600.jpg" alt="Pencil sketch of the side of the cabin with its tall glass gable and deck" loading="lazy"><span>The gable side</span>
+      <button class="reveal" data-full="img/gable-ink-2400.jpg" aria-label="Open the side view">
+        <img src="img/gable-ink-1600.jpg" alt="White ink drawing of the side of the cabin with its tall glass gable and deck" loading="lazy"><span>The gable side</span>
       </button>
     </div>
     <dialog id="lightbox"><img alt=""><form method="dialog"><button aria-label="Close">&times;</button></form></dialog>
