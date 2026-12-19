@@ -72,9 +72,48 @@
 
 
 
+
+  /* ---------- coming soon ---------- */
+  .eyebrow { display: block; font: 600 .8rem/1 var(--sans); letter-spacing: .4em; text-transform: uppercase; color: var(--gold); }
+  .facts { padding: clamp(72px, 10vw, 130px) 6vw clamp(40px, 6vw, 80px); text-align: center; }
+  .facts ul { list-style: none; margin: 1.6rem 0 0; padding: 0; display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: .4em 1.1em;
+              font: 400 clamp(1.5rem, 5.4vw, 4.6rem)/1.1 var(--serif); }
+  @media (max-width: 720px) { .facts ul { flex-wrap: nowrap; gap: .6em; } .facts li + li::before { margin-right: .6em; } }
+  .facts li + li::before { content: "·"; color: var(--gold); margin-right: 1.1em; }
+  .facts small { display: block; margin-top: 1.4rem; color: var(--muted); font-size: .9rem; letter-spacing: .06em; }
+
+  .drafts { padding: clamp(40px, 6vw, 80px) 6vw clamp(80px, 10vw, 140px); display: grid; gap: clamp(20px, 3vw, 32px); }
+  .sheet { position: relative; border: 1px solid #e3b87133; border-radius: 10px; padding: clamp(18px, 3vw, 36px);
+           background: linear-gradient(#e3b8710d 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, #e3b8710d 1px, transparent 1px) 0 0 / 24px 24px, var(--panel); }
+  .sheet header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: clamp(14px, 2vw, 24px); }
+  .sheet h2 .tag { vertical-align: middle; margin-left: .6rem; }
+  .sheet h2 { font-size: clamp(1.4rem, 2.4vw, 2rem); }
+  .tag { font: 600 .62rem/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); border: 1px solid #e3b87166; border-radius: 99px; padding: 7px 12px; white-space: nowrap; }
+  .floors { display: flex; padding: 3px; border-radius: 99px; background: #0006; }
+  .floors button { all: unset; cursor: pointer; padding: 8px 14px; border-radius: 99px; font: 600 .64rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+  .floors button[aria-pressed=true] { background: var(--ink); color: var(--panel); }
+  .floors button:focus-visible { outline: 2px solid var(--gold); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 32px); }
+  #plan .draw { max-width: 640px; margin: 0 auto; }
+  .draw { width: 100%; height: auto; display: block; overflow: visible; }
+  .draw .ln { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s cubic-bezier(.4,.1,.2,1); }
+  .draw .w { stroke-width: 3.2; } .draw .t { stroke-width: 1.2; opacity: .75; } .draw .d { stroke-width: 1; stroke-dasharray: 4 4; stroke-dashoffset: 0; opacity: 0; transition: opacity 1s 1.4s; }
+  .draw text { fill: var(--muted); font: 600 7.5px var(--sans); letter-spacing: .18em; text-transform: uppercase; text-anchor: middle; opacity: 0; transition: opacity 1s 1.6s; pointer-events: none; }
+  .draw .room { fill: #e3b871; fill-opacity: 0; transition: fill-opacity .3s; cursor: default; }
+  .draw .room:hover { fill-opacity: .14; }
+  .draw .g { fill: none; stroke: var(--gold); stroke-width: 1.4; }
+  .in .draw .ln { stroke-dashoffset: 0; } .in .draw .d, .in .draw text { opacity: 1; }
+  .floor[hidden] { display: none; }
+  .render { margin: 0; position: relative; border-radius: 10px; overflow: hidden; min-height: 100%; }
+  .render img { width: 100%; height: 100%; object-fit: cover; }
+  .render .tag { position: absolute; left: 16px; top: 16px; background: #0009; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .fade { opacity: 0; transform: translateY(24px); transition: opacity 1s ease, transform 1s ease; }
+  .fade.in { opacity: 1; transform: none; }
+
   footer { padding: 48px 6vw; display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: .85rem; border-top: 1px solid #ffffff14; }
   footer .mark { display: flex; align-items: center; gap: 1rem; font: 400 1.4rem/1 var(--serif); color: var(--ink); }
   footer .mark img { width: 72px; }
+  footer .tag { color: var(--muted); border-color: #ffffff22; }
 
   /* phones: show the photo wider instead of cropping hard into the house */
   @media (max-aspect-ratio: 1/1) {
@@ -86,10 +125,12 @@
     .hero-text { top: 70px; }
     .hero h1 { font-size: 3rem; }
     .dial { left: 6vw; right: 6vw; width: auto; bottom: 24px; }
+    .pair { grid-template-columns: 1fr; }
+    .sheet header { flex-wrap: wrap; }
   }
   @keyframes settle { from { scale: 1.08; } to { scale: 1; } }
   @keyframes up { from { opacity: 0; transform: translateY(20px); } }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .fade { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -112,8 +153,102 @@
   </div>
 </header>
 
+<main>
+  <section class="facts fade">
+    <span class="eyebrow">Coming soon</span>
+    <ul><li>3 Bed</li><li>3 Bath</li><li>5 Acres</li></ul>
+  </section>
 
-<footer><span class="mark"><img src="img/logo/mark-gold.svg" alt="Ella Cabin"></span><span>A log home in the woods</span></footer>
+  <section class="drafts">
+    <div class="sheet fade" id="plan">
+      <header>
+        <h2>The plan <span class="tag">Draft</span></h2>
+        <div class="floors" role="group" aria-label="Floor">
+          <button type="button" data-show="main" aria-pressed="true">Main</button><button type="button" data-show="up" aria-pressed="false">Upstairs</button>
+        </div>
+      </header>
+      <svg class="draw" viewBox="-44 -10 330 306" role="img" aria-label="Floor plan drawing of the cabin">
+      <g class="floor" data-floor="main">
+        <rect class="ln w" pathLength="1" x="0" y="0" width="275" height="250"/>
+        <rect class="ln t" pathLength="1" x="0" y="250" width="275" height="24"/><text x="137" y="266">Porch</text>
+        <path class="ln t" pathLength="1" d="M122 274 v16 h32 v-16 M122 282 h32"/>
+        <rect class="ln t" pathLength="1" x="-34" y="20" width="34" height="210"/><text x="-17" y="128" transform="rotate(-90 -17 125)">Deck</text>
+        <rect class="room" x="0" y="0" width="90" height="95"><title>Dining</title></rect>
+        <rect class="ln t" pathLength="1" x="0" y="0" width="90" height="95"/>
+        <text x="45.0" y="50.5">Dining</text>
+        <rect class="room" x="90" y="0" width="85" height="95"><title>Kitchen</title></rect>
+        <rect class="ln t" pathLength="1" x="90" y="0" width="85" height="95"/>
+        <text x="132.5" y="50.5">Kitchen</text>
+        <rect class="room" x="175" y="0" width="100" height="85"><title>Bath</title></rect>
+        <rect class="ln t" pathLength="1" x="175" y="0" width="100" height="85"/>
+        <text x="225.0" y="45.5">Bath</text>
+        <rect class="room" x="0" y="95" width="135" height="155"><title>Living</title></rect>
+        <rect class="ln t" pathLength="1" x="0" y="95" width="135" height="155"/>
+        <text x="67.5" y="175.5">Living</text>
+        <rect class="room" x="135" y="105" width="35" height="130"><title></title></rect>
+        <rect class="ln t" pathLength="1" x="135" y="105" width="35" height="130"/>
+        <rect class="room" x="170" y="95" width="105" height="155"><title>Bedroom</title></rect>
+        <rect class="ln t" pathLength="1" x="170" y="95" width="105" height="155"/>
+        <text x="222.5" y="175.5">Bedroom</text>
+        <path class="ln t" pathLength="1" d="M137 115 H168"/><path class="ln t" pathLength="1" d="M137 127 H168"/><path class="ln t" pathLength="1" d="M137 139 H168"/><path class="ln t" pathLength="1" d="M137 151 H168"/><path class="ln t" pathLength="1" d="M137 163 H168"/><path class="ln t" pathLength="1" d="M137 175 H168"/><path class="ln t" pathLength="1" d="M137 187 H168"/><path class="ln t" pathLength="1" d="M137 199 H168"/><path class="ln t" pathLength="1" d="M137 211 H168"/><path class="ln t" pathLength="1" d="M137 223 H168"/>
+        <path class="ln t" pathLength="1" d="M100 70 h60 v14 h-60 z M100 14 h66"/>
+        <rect class="ln t" pathLength="1" x="195" y="185" width="60" height="50" rx="3"/><path class="ln t" pathLength="1" d="M195 197 h60"/>
+        <rect class="ln t" pathLength="1" x="240" y="10" width="26" height="40" rx="10"/>
+      </g>
+      <g class="floor" data-floor="up" hidden>
+        <rect class="ln w" pathLength="1" x="0" y="0" width="275" height="250"/>
+        <rect class="d" x="0" y="250" width="275" height="24" fill="none" stroke="var(--ink)"/><text x="137" y="266">Porch roof</text>
+        <rect class="room" x="0" y="0" width="110" height="125"><title>Loft</title></rect>
+        <rect class="ln t" pathLength="1" x="0" y="0" width="110" height="125"/>
+        <text x="55.0" y="65.5">Loft</text>
+        <rect class="room" x="110" y="0" width="165" height="95"><title>Bath</title></rect>
+        <rect class="ln t" pathLength="1" x="110" y="0" width="165" height="95"/>
+        <text x="192.5" y="50.5">Bath</text>
+        <rect class="room" x="0" y="125" width="135" height="125"><title></title></rect>
+        <rect class="ln t" pathLength="1" x="0" y="125" width="135" height="125"/>
+        <rect class="room" x="135" y="95" width="35" height="140"><title></title></rect>
+        <rect class="ln t" pathLength="1" x="135" y="95" width="35" height="140"/>
+        <rect class="room" x="170" y="95" width="105" height="155"><title>Bedroom</title></rect>
+        <rect class="ln t" pathLength="1" x="170" y="95" width="105" height="155"/>
+        <text x="222.5" y="175.5">Bedroom</text>
+        <path class="d" d="M0 125 L135 250 M135 125 L0 250" fill="none" stroke="var(--ink)"/><text x="67" y="192">Open to below</text>
+        <path class="ln t" pathLength="1" d="M137 105 H168"/><path class="ln t" pathLength="1" d="M137 127 H168"/><path class="ln t" pathLength="1" d="M137 139 H168"/><path class="ln t" pathLength="1" d="M137 151 H168"/><path class="ln t" pathLength="1" d="M137 163 H168"/><path class="ln t" pathLength="1" d="M137 175 H168"/><path class="ln t" pathLength="1" d="M137 187 H168"/><path class="ln t" pathLength="1" d="M137 199 H168"/><path class="ln t" pathLength="1" d="M137 211 H168"/><path class="ln t" pathLength="1" d="M137 223 H168"/>
+        <rect class="ln t" pathLength="1" x="225" y="10" width="40" height="22" rx="8"/>
+        <rect class="ln t" pathLength="1" x="190" y="185" width="65" height="50" rx="3"/>
+      </g>
+      </svg>
+    </div>
+    <div class="pair">
+      <div class="sheet fade">
+        <header><h2>The arrival</h2><span class="tag">Draft</span></header>
+        <svg class="draw" viewBox="60 -10 300 290" role="img" aria-label="Site plan drawing: gravel drive and parking beside the cabin, with a front walk, planted beds and lawn">
+        <path class="ln w" pathLength="1" d="M120 -10 V255 H183 V-10"/>
+        <path class="ln t" pathLength="1" d="M183 140 V255 M120 140 H183"/>
+        <rect class="ln t" pathLength="1" x="139" y="160" width="22" height="50" rx="5"/>
+        <rect class="ln t" pathLength="1" x="123" y="170" width="13" height="50" rx="5"/>
+        <rect class="ln w" pathLength="1" x="190" y="163" width="144" height="100"/>
+        <path class="ln t" pathLength="1" d="M190 213 H334"/>
+        <rect class="ln t" pathLength="1" x="162" y="108" width="113" height="18"/>
+        <rect class="ln t" pathLength="1" x="247" y="126" width="27" height="37"/>
+        <path class="ln t" pathLength="1" d="M190 140 H334 M190 155 H334"/>
+        <g class="g"><circle cx="197" cy="147" r="5"/><circle cx="212" cy="147" r="5"/><circle cx="228" cy="147" r="5"/><circle cx="243" cy="147" r="5"/><circle cx="285" cy="147" r="5"/><circle cx="300" cy="147" r="5"/><circle cx="315" cy="147" r="5"/><circle cx="328" cy="147" r="5"/></g>
+        <g class="g"><circle cx="100" cy="12" r="13"/><circle cx="100" cy="50" r="13"/><circle cx="96" cy="108" r="13"/><circle cx="88" cy="140" r="13"/><circle cx="82" cy="205" r="13"/><circle cx="350" cy="250" r="20"/><circle cx="345" cy="40" r="16"/></g>
+        <path class="ln t" pathLength="1" d="M75 -10 V270 M190 280 H360"/>
+        <text x="262" y="242">Cabin</text><text x="151" y="40" transform="rotate(-90 151 37)">Gravel drive</text><text x="217" y="104">Walk</text>
+        <path class="ln t" pathLength="1" d="M335 -2 l6 16 l-6 -4 l-6 4 z"/><text x="335" y="24">N</text>
+      </svg>
+      </div>
+      <figure class="render fade">
+        <img src="img/render-1200.jpg" srcset="img/render-1200.jpg 1200w, img/render-2000.jpg 2000w" sizes="(max-width: 720px) 100vw, 46vw" loading="lazy"
+             alt="Rendering of the finished cabin from the gravel drive: a metal-roofed log cabin with a front porch, path lights, planted beds and tall pines">
+        <span class="tag">Rendering</span>
+      </figure>
+    </div>
+  </section>
+</main>
+
+
+<footer><span class="mark"><img src="img/logo/mark-gold.svg" alt="Ella Cabin"></span><span class="tag">Coming soon</span></footer>
 
 <script>
   // time of day: 0 = noon, 1 = dusk
@@ -147,6 +282,17 @@
     depth();
   }
 
+
+  // floor toggle
+  const plan = document.getElementById('plan');
+  plan.querySelectorAll('[data-show]').forEach(b => b.addEventListener('click', () => {
+    plan.querySelectorAll('.floor').forEach(f => f.toggleAttribute('hidden', f.dataset.floor !== b.dataset.show));
+    plan.querySelectorAll('[data-show]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  }));
+
+  // fade in and draw the plans as they scroll into view
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });
+  document.querySelectorAll('.fade').forEach(el => io.observe(el));
 </script>
 </body>
 </html>
