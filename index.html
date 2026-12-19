@@ -76,10 +76,10 @@
   /* ---------- coming soon ---------- */
   .eyebrow { display: block; font: 600 .8rem/1 var(--sans); letter-spacing: .4em; text-transform: uppercase; color: var(--gold); }
   .facts { padding: clamp(72px, 10vw, 130px) 6vw clamp(40px, 6vw, 80px); text-align: center; }
-  .facts ul { list-style: none; margin: 1.6rem 0 0; padding: 0; display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: .4em 1.1em;
-              font: 400 clamp(1.5rem, 5.4vw, 4.6rem)/1.1 var(--serif); }
-  @media (max-width: 720px) { .facts ul { flex-wrap: nowrap; gap: .6em; } .facts li + li::before { margin-right: .6em; } }
-  .facts li + li::before { content: "·"; color: var(--gold); margin-right: 1.1em; }
+  .facts ul { list-style: none; margin: 1.2rem 0 0; padding: 0; display: flex; justify-content: center; align-items: baseline; flex-wrap: wrap; gap: .4em 1.1em;
+              font: 400 clamp(1.05rem, 2.6vw, 2.1rem)/1.1 var(--serif); color: var(--muted); }
+  @media (max-width: 720px) { .facts ul { gap: .3em .5em; } .facts li:not(:last-child)::after { margin-left: .5em; } .facts ul { font-size: .98rem; } }
+  .facts li:not(:last-child)::after { content: "·"; color: var(--gold); margin-left: 1.1em; }
   .facts small { display: block; margin-top: 1.4rem; color: var(--muted); font-size: .9rem; letter-spacing: .06em; }
 
   .drafts { padding: clamp(40px, 6vw, 80px) 6vw clamp(80px, 10vw, 140px); display: grid; gap: clamp(20px, 3vw, 32px); }
@@ -155,8 +155,8 @@
 
 <main>
   <section class="facts fade">
-    <span class="eyebrow">Coming soon</span>
-    <ul><li>3 Bed</li><li>3 Bath</li><li>5 Acres</li></ul>
+    <span class="eyebrow">Moving in soon</span>
+    <ul><li>3 Bed</li><li>3 Bath</li><li>Loft</li><li>Basement</li><li>5 Acres</li></ul>
   </section>
 
   <section class="drafts">
@@ -164,10 +164,29 @@
       <header>
         <h2>The plan <span class="tag">Draft</span></h2>
         <div class="floors" role="group" aria-label="Floor">
-          <button type="button" data-show="main" aria-pressed="true">Main</button><button type="button" data-show="up" aria-pressed="false">Upstairs</button>
+          <button type="button" data-show="base" aria-pressed="false">Basement</button><button type="button" data-show="main" aria-pressed="true">Main</button><button type="button" data-show="up" aria-pressed="false">Upstairs</button>
         </div>
       </header>
       <svg class="draw" viewBox="-44 -10 330 306" role="img" aria-label="Floor plan drawing of the cabin">
+      <g class="floor" data-floor="base" hidden>
+        <rect class="ln w" pathLength="1" x="0" y="0" width="275" height="250"/>
+        <rect class="room" x="0" y="0" width="136" height="102"><title>Bedroom</title></rect>
+        <rect class="ln t" pathLength="1" x="0" y="0" width="136" height="102"/>
+        <text x="68.0" y="54.0">Bedroom</text>
+        <rect class="room" x="136" y="0" width="59" height="102"><title>Bath</title></rect>
+        <rect class="ln t" pathLength="1" x="136" y="0" width="59" height="102"/>
+        <text x="164.5" y="54.0">Bath</text>
+        <rect class="room" x="0" y="102" width="195" height="148"><title>Family room</title></rect>
+        <rect class="ln t" pathLength="1" x="0" y="102" width="195" height="148"/>
+        <text x="97.5" y="179.0">Family room</text>
+        <rect class="ln t" pathLength="1" x="141" y="102" width="24" height="114"/>
+        <rect class="room" x="195" y="0" width="80" height="250"><title>Crawl space</title></rect>
+        <text x="235" y="128">Crawl</text><text x="235" y="140">space</text>
+        <path class="ln t" pathLength="1" d="M141 112 H165"/><path class="ln t" pathLength="1" d="M141 124 H165"/><path class="ln t" pathLength="1" d="M141 136 H165"/><path class="ln t" pathLength="1" d="M141 148 H165"/><path class="ln t" pathLength="1" d="M141 160 H165"/><path class="ln t" pathLength="1" d="M141 172 H165"/><path class="ln t" pathLength="1" d="M141 184 H165"/><path class="ln t" pathLength="1" d="M141 196 H165"/><path class="ln t" pathLength="1" d="M141 208 H165"/>
+        <path class="ln t" pathLength="1" d="M26 -4 h44 M26 4 h44 M80 -4 h44 M80 4 h44"/>
+        <rect class="ln t" pathLength="1" x="120" y="128" width="16" height="16"/><rect class="ln t" pathLength="1" x="120" y="148" width="16" height="16"/>
+        <rect class="ln t" pathLength="1" x="150" y="10" width="24" height="14" rx="3"/><rect class="ln t" pathLength="1" x="172" y="72" width="16" height="22"/>
+      </g>
       <g class="floor" data-floor="main">
         <rect class="ln w" pathLength="1" x="0" y="0" width="275" height="250"/>
         <rect class="ln t" pathLength="1" x="0" y="250" width="275" height="24"/><text x="137" y="266">Porch</text>
@@ -248,7 +267,7 @@
 </main>
 
 
-<footer><span class="mark"><img src="img/logo/mark-gold.svg" alt="Ella Cabin"></span><span class="tag">Coming soon</span></footer>
+<footer><span class="mark"><img src="img/logo/mark-gold.svg" alt="Ella Cabin"></span><span class="tag">Moving in soon</span></footer>
 
 <script>
   // time of day: 0 = noon, 1 = dusk
