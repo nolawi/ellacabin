@@ -62,7 +62,7 @@
   nav { position: absolute; z-index: 3; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 22px 6vw; }
   nav .mark { display: flex; align-items: center; gap: .6rem; font: 400 1.15rem/1 var(--serif); color: var(--ink); text-decoration: none; letter-spacing: .04em; }
   .hero .logo { width: clamp(96px, 10vw, 150px); margin: 0 0 1rem -.3rem; filter: drop-shadow(0 2px 3px #0008) drop-shadow(0 6px 20px #000a); animation: up 1.6s .1s ease-out both; }
-  nav ul { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; }
+  nav ul { margin-left: auto !important; display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; }
   nav a { color: var(--ink); text-decoration: none; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; opacity: .85; }
   nav a:hover { opacity: 1; }
 
@@ -140,7 +140,6 @@
     <div class="win w1"></div><div class="win w2"></div><div class="win w3"></div><div class="win w4"></div><div class="porch"></div>
   </div>
   <nav>
-    <a class="mark" href="#">Ella Cabin</a>
     <ul><li><a href="#views">Views</a></li></ul>
   </nav>
   <div class="hero-text">
@@ -179,7 +178,7 @@
 
 </main>
 
-<footer><span class="mark"><img src="img/logo/badge-gold.svg" alt="">Ella Cabin</span><span>A log home in the woods</span></footer>
+<footer><span class="mark"><img src="img/logo/mark-gold.svg" alt="Ella Cabin"></span><span>A log home in the woods</span></footer>
 
 <script>
   // time of day: 0 = noon, 1 = dusk
